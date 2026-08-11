@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Ecosystem Access Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --color-cream: #F9F7F2;
+            --color-gold: #C5A059;
+            --color-charcoal: #2D2D2D;
+            --color-graphite: #4A4A4A;
+        }
+
+        body {
+            background-color: var(--color-cream);
+            font-family: 'Inter', sans-serif;
+            color: var(--color-charcoal);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-2px);
+        }
+
+        .nav-active {
+            border-bottom: 2px solid var(--color-gold);
+            color: var(--color-gold);
+        }
+
+        .step-inactive { opacity: 0.5; filter: grayscale(1); }
+        .step-active { opacity: 1; filter: grayscale(0); border-left: 4px solid var(--color-gold); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex flex-col">
+                    <span class="text-xs uppercase tracking-[0.3em] text-stone-500 font-semibold">Strategic Intelligence</span>
+                    <span class="text-2xl font-bold tracking-tight text-stone-900">LUXE ACCESS</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                    <button onclick="showSection('dashboard')" class="nav-btn nav-active py-2" id="btn-dashboard">DASHBOARD</button>
+                    <button onclick="showSection('tiers')" class="nav-btn py-2" id="btn-tiers">WEALTH TIERS</button>
+                    <button onclick="showSection('platforms')" class="nav-btn py-2" id="btn-platforms">PLATFORMS</button>
+                    <button onclick="showSection('discourse')" class="nav-btn py-2" id="btn-discourse">DISCOURSE</button>
+                    <button onclick="showSection('strategy')" class="nav-btn py-2" id="btn-strategy">STRATEGY</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        
+        <section id="dashboard" class="content-section">
+            <div class="mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Navigating the High-Net-Worth Digital Frontier</h1>
+                <p class="text-lg text-stone-600 max-w-3xl">This research hub outlines the digital migration patterns of the global elite. To enter these spaces as a marketer, one must move beyond solicitation and adopt a "value-first" subject-matter authority approach.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-stone-800">
+                    <h3 class="text-xl font-bold mb-2">Automotive Vectors</h3>
+                    <p class="text-sm text-stone-600">Focus on allocations, provenance, and restoration accuracy. Technical fluency is the primary barrier to entry.</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-gold">
+                    <h3 class="text-xl font-bold mb-2" style="color: var(--color-gold);">Fine Art Vectors</h3>
+                    <p class="text-sm text-stone-600">Shift toward curatorial merit, data analytics, and tax-efficient asset preservation via private museums.</p>
+                </div>
+                <div class="glass-card p-6 rounded-xl shadow-sm border-l-4 border-stone-400">
+                    <h3 class="text-xl font-bold mb-2">Access Rule</h3>
+                    <p class="text-sm text-stone-600">Strict anti-spam enforcement across all tiers. Unauthorized solicitation leads to permanent shadowbanning.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-2xl font-bold mb-6">Financial Thresholds by Tier</h3>
+                    <div class="chart-container">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h2 class="text-3xl font-bold">The Three Tiers of Affluence</h2>
+                    <p class="text-stone-600">Successful entry requires understanding that capital tiering dictates platform selection. A "one-size-fits-all" luxury strategy will fail because a Tier 3 user (Reddit) has vastly different priorities than a Tier 1 principal (TIGER 21).</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-stone-800 text-white flex items-center justify-center text-xs mt-1 mr-4">1</span>
+                            <div>
+                                <span class="font-bold">Tier 1: UHNW ($20M+)</span>
+                                <p class="text-sm text-stone-500">Asset preservation, hypercars, museum-grade art. Gated by character vetting.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-stone-500 text-white flex items-center justify-center text-xs mt-1 mr-4">2</span>
+                            <div>
+                                <span class="font-bold">Tier 2: HNW ($1M - $20M)</span>
+                                <p class="text-sm text-stone-500">Collector cars, gallery openings, mid-market art. Gated by subject fluency.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 w-6 h-6 rounded-full bg-stone-300 text-white flex items-center justify-center text-xs mt-1 mr-4">3</span>
+                            <div>
+                                <span class="font-bold">Tier 3: Emerging Wealth ($250K - $1M)</span>
+                                <p class="text-sm text-stone-500">Entry-level luxury, FIRE subreddits, lifestyle goals. Open access.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tiers" class="content-section hidden">
+            <h2 class="text-4xl font-bold mb-8">Wealth Stratification</h2>
+            <p class="text-stone-600 mb-12 max-w-3xl">Understanding the financial mechanics of your target audience is the first step in crafting high-value messaging. Tier 1 individuals often act as institutional entities, while Tier 3 acts as aspirational consumers.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div id="tier3-card" class="p-8 rounded-2xl bg-white border border-stone-200 cursor-pointer transition-all hover:shadow-lg" onclick="updateInterestChart('Tier 3')">
+                    <span class="text-xs font-bold tracking-widest text-stone-400 uppercase">Mass Affluent</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-4">Tier 3</h3>
+                    <div class="text-3xl font-light mb-6">$250K – $1M</div>
+                    <p class="text-sm text-stone-500 mb-4">"Balance passion acquisitions with secondary-market resale value."</p>
+                    <div class="text-xs font-bold text-stone-800 underline">VIEW FOCUS VECTORS</div>
+                </div>
+                <div id="tier2-card" class="p-8 rounded-2xl bg-white border-2 border-gold cursor-pointer transition-all hover:shadow-lg" onclick="updateInterestChart('Tier 2')">
+                    <span class="text-xs font-bold tracking-widest text-gold uppercase">High Net Worth</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-4">Tier 2</h3>
+                    <div class="text-3xl font-light mb-6">$1M – $20M</div>
+                    <p class="text-sm text-stone-500 mb-4">"Vetted communities, restoration provenance, and mid-market galleries."</p>
+                    <div class="text-xs font-bold text-gold underline">VIEW FOCUS VECTORS</div>
+                </div>
+                <div id="tier1-card" class="p-8 rounded-2xl bg-stone-900 text-white cursor-pointer transition-all hover:shadow-lg" onclick="updateInterestChart('Tier 1')">
+                    <span class="text-xs font-bold tracking-widest text-stone-400 uppercase">Ultra High Net Worth</span>
+                    <h3 class="text-2xl font-bold mt-2 mb-4">Tier 1</h3>
+                    <div class="text-3xl font-light mb-6">$20M+</div>
+                    <p class="text-sm text-stone-300 mb-4">"Generational wealth, blue-chip masterworks, hypercar allocations."</p>
+                    <div class="text-xs font-bold text-stone-100 underline">VIEW FOCUS VECTORS</div>
+                </div>
+            </div>
+
+            <div class="bg-stone-50 p-10 rounded-3xl border border-stone-200">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <h3 id="interest-title" class="text-3xl font-bold mb-4 italic">Tier 2 Interests</h3>
+                        <p id="interest-desc" class="text-stone-600 mb-8">Individuals in this tier prioritize technical expertise. They are likely to spend hours discussing 'matching numbers' drivetrains or specific gallery representation shifts.</p>
+                        <div class="space-y-4" id="interest-pills">
+                            <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-gold"></span> Collector Vehicles</div>
+                            <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-stone-800"></span> Mid-Market Contemporary Art</div>
+                            <div class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-stone-400"></span> Asset Allocation</div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div class="chart-container">
+                            <canvas id="interestChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="platforms" class="content-section hidden">
+            <h2 class="text-4xl font-bold mb-4">Platform Access Matrix</h2>
+            <p class="text-stone-600 mb-10 max-w-2xl">A guide to the mechanics, pricing, and rules of the most exclusive digital hangouts. Select a category to filter platforms.</p>
+            
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button onclick="filterPlatforms('All')" class="px-6 py-2 rounded-full border border-stone-300 text-sm hover:bg-stone-100 active-filter" id="filter-all">All</button>
+                <button onclick="filterPlatforms('Automotive')" class="px-6 py-2 rounded-full border border-stone-300 text-sm hover:bg-stone-100" id="filter-auto">Automotive</button>
+                <button onclick="filterPlatforms('Art')" class="px-6 py-2 rounded-full border border-stone-300 text-sm hover:bg-stone-100" id="filter-art">Art</button>
+                <button onclick="filterPlatforms('Lifestyle')" class="px-6 py-2 rounded-full border border-stone-300 text-sm hover:bg-stone-100" id="filter-life">Lifestyle</button>
+            </div>
+
+            <div id="platform-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </div>
+        </section>
+
+        <section id="discourse" class="content-section hidden">
+            <h2 class="text-4xl font-bold mb-4 text-center">Mastering the Dialect</h2>
+            <p class="text-stone-600 mb-12 text-center max-w-2xl mx-auto">To be accepted into these groups, you must talk like a participant, not a marketer. Mastery of technical terminology is your passport.</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="p-8 bg-white rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="mr-3">🏎️</span> Automotive Dialect
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-gold uppercase">Key Term: Matching Numbers</span>
+                            <p class="text-sm mt-1">Refers to vehicles where the engine and transmission serials match the factory records. Vital for Tier 1 and 2 valuation.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-gold uppercase">Key Term: PTS (Paint to Sample)</span>
+                            <p class="text-sm mt-1">A high-tier custom order option. Discussing rare PTS colors builds immediate credibility on Rennlist.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-gold uppercase">Topic: Allocation Rights</span>
+                            <p class="text-sm mt-1">The politics of getting a "slot" for a new hypercar. Discussing dealer relations is a core UHNW activity.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 bg-white rounded-2xl shadow-sm border border-stone-100">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center">
+                        <span class="mr-3">🖼️</span> Fine Art Dialect
+                    </h3>
+                    <div class="space-y-6">
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-stone-800 uppercase">Key Term: Curatorial Merit</span>
+                            <p class="text-sm mt-1">Moving beyond "I like it" to why a work matters institutionally. Focus on museum placement.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-stone-800 uppercase">Key Term: Freeport Storage</span>
+                            <p class="text-sm mt-1">Tax-efficient storage in places like Singapore or Geneva. A signifier of high-level asset management.</p>
+                        </div>
+                        <div class="p-4 bg-stone-50 rounded-lg">
+                            <span class="text-xs font-bold text-stone-800 uppercase">Topic: Primary vs Secondary Market</span>
+                            <p class="text-sm mt-1">Navigating gallery waitlists versus auction house premiums. Identifying undervalued 'Next-Gen' artists.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="content-section hidden">
+            <h2 class="text-4xl font-bold mb-8 text-center">Penetration Strategy Progression</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-start">
+                <div class="w-full md:w-1/3 flex flex-col space-y-4">
+                    <button onclick="setStep(1)" id="step-1-btn" class="step-active text-left p-6 rounded-xl transition-all">
+                        <h4 class="font-bold text-lg mb-1">Phase 1: Authorization</h4>
+                        <p class="text-xs text-stone-500 uppercase font-semibold">Credentialing & Compliance</p>
+                    </button>
+                    <button onclick="setStep(2)" id="step-2-btn" class="step-inactive text-left p-6 rounded-xl transition-all">
+                        <h4 class="font-bold text-lg mb-1">Phase 2: B2B Intermediaries</h4>
+                        <p class="text-xs text-stone-500 uppercase font-semibold">The Gatekeeper Strategy</p>
+                    </button>
+                    <button onclick="setStep(3)" id="step-3-btn" class="step-inactive text-left p-6 rounded-xl transition-all">
+                        <h4 class="font-bold text-lg mb-1">Phase 3: Value-First Leadership</h4>
+                        <p class="text-xs text-stone-500 uppercase font-semibold">Content Positioning</p>
+                    </button>
+                    <button onclick="setStep(4)" id="step-4-btn" class="step-inactive text-left p-6 rounded-xl transition-all">
+                        <h4 class="font-bold text-lg mb-1">Phase 4: Hybrid Integration</h4>
+                        <p class="text-xs text-stone-500 uppercase font-semibold">The Real-World Bridge</p>
+                    </button>
+                </div>
+
+                <div class="w-full md:w-2/3 bg-white p-10 rounded-3xl shadow-lg min-h-[400px]">
+                    <div id="step-content">
+                        <h3 class="text-3xl font-bold mb-6" id="step-title">Phase 1: Institutional Authorization</h3>
+                        <div class="prose prose-stone">
+                            <p class="text-lg text-stone-600 mb-6" id="step-desc">Establish legitimacy by playing by the platform's rules. This removes the risk of "shadowbanning" and signals that you are a serious professional.</p>
+                            <ul class="space-y-4" id="step-list">
+                                <li class="flex items-center gap-3">
+                                    <span class="w-5 h-5 bg-stone-100 flex items-center justify-center text-xs font-bold rounded">✓</span>
+                                    Purchase official Commercial Sponsor/Vendor credentials on forums.
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-5 h-5 bg-stone-100 flex items-center justify-center text-xs font-bold rounded">✓</span>
+                                    Verify financial standing or identity for gated networks like ASMALLWORLD.
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="w-5 h-5 bg-stone-100 flex items-center justify-center text-xs font-bold rounded">✓</span>
+                                    Ensure profile bios emphasize "Expertise" over "Services Offered."
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-100 border-t border-stone-200 py-12 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4">Luxury Marketing Intelligence Report</p>
+            <p class="text-sm text-stone-500">Designed for Strategic Brand Positioning in Ultra-High-Net-Worth Digital Segments.</p>
+        </div>
+    </footer>
+
+    <script>
+        let financialChart, interestChart;
+
+        const platforms = [
+            { name: "FerrariChat & Rennlist", cat: "Automotive", access: "Open with Paid Vendor tiers", rule: "Strict anti-spam; unauthorized commercial posts lead to blacklisting.", fee: "$ - $$$ (Varies)" },
+            { name: "ASMALLWORLD", cat: "Lifestyle", access: "Application / Invite", rule: "Peer travel & lifestyle focus. Sales pitches result in immediate removal.", fee: "$990 - $10,990" },
+            { name: "The Cultivist", cat: "Art", access: "Committee Vetting", rule: "Educational/Museum focus. Direct sales outreach is strictly prohibited.", fee: "$440 - $15,000" },
+            { name: "Larry's List", cat: "Art", access: "Open Database/B2B Sub", rule: "Intelligence based. Outreach must center on research/curatorial analysis.", fee: "B2B Pricing" },
+            { name: "Reddit (r/fatFIRE)", cat: "Lifestyle", access: "Public", rule: "Zero tolerance for self-promotion. Value authentic context only.", fee: "Free" },
+            { name: "TIGER 21 / YPO", cat: "Lifestyle", access: "Strict Verification", rule: "Private family office circles. Requires trust-based referrals.", fee: "High (NW $20M+)" },
+            { name: "LinkedIn Private Groups", cat: "Lifestyle", access: "Professional Vetting", rule: "Value-first industry leadership. Avoid unsolicited DMs.", fee: "Free/Premium" }
+        ];
+
+        const tierData = {
+            "Tier 1": { 
+                title: "Tier 1: UHNW Focus", 
+                desc: "UHNW individuals operate as institutional entities. Their 'conversations' are about legacy, structuring, and museum establishment.",
+                pills: ["Blue-Chip Masterworks", "Hypercar Allocations", "Institutional Structuring", "Freeport Logistics"],
+                data: [40, 30, 20, 10]
+            },
+            "Tier 2": { 
+                title: "Tier 2: HNW Focus", 
+                desc: "The core enthusiast demographic. They balance passion with investment. Technical authenticity is their primary filter.",
+                pills: ["Collector Vehicles", "Mid-Market Art", "Restoration Provenance", "Asset Allocation"],
+                data: [30, 35, 15, 20]
+            },
+            "Tier 3": { 
+                title: "Tier 3: Emerging Wealth", 
+                desc: "High earners looking for entry into the lifestyle. They are more price-sensitive and active on public platforms.",
+                pills: ["Entry Luxury", "Contemporary Prints", "Lifestyle Aspiration", "Resale Strategy"],
+                data: [20, 20, 40, 20]
+            }
+        };
+
+        const steps = [
+            { 
+                title: "Phase 1: Institutional Authorization", 
+                desc: "Establish legitimacy by playing by the platform's rules. This removes the risk of 'shadowbanning' and signals that you are a serious professional.",
+                list: ["Purchase official Commercial Sponsor/Vendor credentials on forums.", "Verify identity for gated networks like ASMALLWORLD.", "Ensure profile bios emphasize expertise over service offers."]
+            },
+            { 
+                title: "Phase 2: B2B Intermediaries", 
+                desc: "UHNW individuals use gatekeepers. Targeting wealth advisors, family office directors, and luxury designers is often more effective than direct targeting.",
+                list: ["Network with Family Office principals on LinkedIn.", "Provide value to Art Advisors and Estate Attorneys.", "Position your brand as a vetted resource for their high-value clients."]
+            },
+            { 
+                title: "Phase 3: Value-First Leadership", 
+                desc: "Within communities, your content should be 90% education and 10% attribution. Share what you know to prove you belong.",
+                list: ["Publish restoration logs and historical provenance research.", "Offer data-driven art market auction analytics.", "Use passive contact (signatures/bios) rather than active CTAs."]
+            },
+            { 
+                title: "Phase 4: Hybrid Integration", 
+                desc: "Digital is the handshake; physical is the deal. Use online channels to bridge into high-touch real-world events.",
+                list: ["Host private dinners at Art Basel or Pebble Beach.", "Invite digital contacts to exclusive gallery previews.", "Align online content with the major auction house calendars."]
+            }
+        ];
+
+        function initCharts() {
+            const ctx1 = document.getElementById('financialChart').getContext('2d');
+            financialChart = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Tier 3 (Emerging)', 'Tier 2 (HNW)', 'Tier 1 (UHNW)'],
+                    datasets: [{
+                        label: 'Min. Net Worth ($M)',
+                        data: [0.25, 1, 20],
+                        backgroundColor: ['#D1D5DB', '#C5A059', '#1C1917'],
+                        borderRadius: 8,
+                        barThickness: 50
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { 
+                        y: { 
+                            beginAtZero: true, 
+                            title: { display: true, text: 'USD Millions' },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('interestChart').getContext('2d');
+            interestChart = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Automotive', 'Fine Art', 'Asset Preservation', 'Other'],
+                    datasets: [{
+                        data: [30, 35, 15, 20],
+                        backgroundColor: ['#C5A059', '#2D2D2D', '#78716C', '#D1D5DB'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        function updateInterestChart(tier) {
+            const data = tierData[tier];
+            document.getElementById('interest-title').innerText = data.title;
+            document.getElementById('interest-desc').innerText = data.desc;
+            
+            const pillsCont = document.getElementById('interest-pills');
+            pillsCont.innerHTML = data.pills.map((p, i) => `
+                <div class="flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${interestChart.data.datasets[0].backgroundColor[i]}"></span> ${p}
+                </div>
+            `).join('');
+
+            interestChart.data.datasets[0].data = data.data;
+            interestChart.update();
+
+            document.getElementById('tier1-card').className = tier === 'Tier 1' ? 'p-8 rounded-2xl bg-stone-900 text-white cursor-pointer shadow-lg ring-2 ring-stone-900' : 'p-8 rounded-2xl bg-stone-900 text-white cursor-pointer hover:shadow-lg opacity-80';
+            document.getElementById('tier2-card').className = tier === 'Tier 2' ? 'p-8 rounded-2xl bg-white border-2 border-gold cursor-pointer shadow-lg' : 'p-8 rounded-2xl bg-white border border-stone-200 cursor-pointer hover:shadow-lg';
+            document.getElementById('tier3-card').className = tier === 'Tier 3' ? 'p-8 rounded-2xl bg-white border-2 border-stone-800 cursor-pointer shadow-lg' : 'p-8 rounded-2xl bg-white border border-stone-200 cursor-pointer hover:shadow-lg';
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('nav-active'));
+            document.getElementById('btn-' + id).classList.add('nav-active');
+            window.scrollTo(0,0);
+        }
+
+        function filterPlatforms(category) {
+            const grid = document.getElementById('platform-grid');
+            const filtered = category === 'All' ? platforms : platforms.filter(p => p.cat === category);
+            
+            grid.innerHTML = filtered.map(p => `
+                <div class="glass-card p-6 rounded-xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-xs font-bold px-2 py-1 bg-stone-100 rounded text-stone-500 uppercase">${p.cat}</span>
+                            <span class="text-xs font-bold text-gold">${p.fee}</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">${p.name}</h4>
+                        <p class="text-sm text-stone-500 mb-4 italic">${p.access}</p>
+                        <p class="text-sm text-stone-700"><strong>Rule:</strong> ${p.rule}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-100">
+                        <button class="text-xs font-bold uppercase tracking-wider text-stone-400 hover:text-gold transition-colors">Platform Mechanics →</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('[id^="filter-"]').forEach(btn => {
+                btn.classList.remove('bg-stone-800', 'text-white');
+            });
+            const activeId = category === 'All' ? 'filter-all' : (category === 'Automotive' ? 'filter-auto' : (category === 'Art' ? 'filter-art' : 'filter-life'));
+            document.getElementById(activeId).classList.add('bg-stone-800', 'text-white');
+        }
+
+        function setStep(stepNum) {
+            const step = steps[stepNum - 1];
+            document.getElementById('step-title').innerText = step.title;
+            document.getElementById('step-desc').innerText = step.desc;
+            document.getElementById('step-list').innerHTML = step.list.map(l => `
+                <li class="flex items-start gap-3">
+                    <span class="mt-1 w-5 h-5 bg-stone-100 flex items-center justify-center text-xs font-bold rounded flex-shrink-0">✓</span>
+                    <span class="text-stone-700">${l}</span>
+                </li>
+            `).join('');
+
+            for(let i=1; i<=4; i++) {
+                const btn = document.getElementById(`step-${i}-btn`);
+                if(i === stepNum) {
+                    btn.className = 'step-active text-left p-6 rounded-xl transition-all bg-white shadow-md';
+                } else {
+                    btn.className = 'step-inactive text-left p-6 rounded-xl transition-all hover:bg-stone-50';
+                }
+            }
+        }
+
+        window.onload = () => {
+            initCharts();
+            filterPlatforms('All');
+        };
+    </script>
+</body>
+</html>
